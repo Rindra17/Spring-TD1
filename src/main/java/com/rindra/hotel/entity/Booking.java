@@ -1,7 +1,7 @@
 package com.rindra.hotel.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.jetbrains.annotations.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
@@ -9,10 +9,12 @@ public record Booking(
         String name,
         String phoneNumber,
         String email,
-        int room,
+
+        @NotNull(message = "room must be filled")
+        Integer room,
         String roomDescription,
 
-        @NotNull
+        @NotNull(message = "bookingDate must be filled")
         @JsonFormat(pattern = "dd/MM/yyyy")
         LocalDate bookingDate
 ) {
