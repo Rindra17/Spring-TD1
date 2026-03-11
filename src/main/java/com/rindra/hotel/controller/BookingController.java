@@ -2,12 +2,14 @@ package com.rindra.hotel.controller;
 
 import com.rindra.hotel.entity.Booking;
 import com.rindra.hotel.service.BookingService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequestMapping("/booking")
 public class BookingController {
     private final BookingService bookingService;
 
@@ -15,8 +17,19 @@ public class BookingController {
         this.bookingService = bookingService;
     }
 
-    @GetMapping("/booking")
+    @GetMapping
     public List<Booking> getBooking() {
         return bookingService.getAllBookings();
+    }
+
+    @PostMapping
+    public ResponseEntity<?> createBooking(@RequestBody Booking booking) {
+        try {
+            bookingService.addBooking(booking);
+            return ResponseEntity.ok(bookingService.getAllBookings());
+        }
+        catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
     }
 }

@@ -1,13 +1,19 @@
 package com.rindra.hotel.entity;
 
-import java.time.Instant;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import org.jetbrains.annotations.NotNull;
+
+import java.time.LocalDate;
 
 public record Booking(
         String name,
         String phoneNumber,
-        String eMail,
+        String email,
         int room,
         String roomDescription,
-        Instant reservationDate
+
+        @NotNull
+        @JsonFormat(pattern = "dd/MM/yyyy")
+        LocalDate bookingDate
 ) {
 }
