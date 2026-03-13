@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/booking")
 public class BookingController {
     private final BookingService bookingService;
 
@@ -18,16 +17,16 @@ public class BookingController {
         this.bookingService = bookingService;
     }
 
-    @GetMapping
+    @GetMapping("/booking")
     public List<Booking> getBooking() {
         return bookingService.getAllBookings();
     }
 
-    @PostMapping
+    @PostMapping("/booking")
     public ResponseEntity<?> createBooking(@Valid @RequestBody Booking booking) {
         try {
             bookingService.addBooking(booking);
-            return ResponseEntity.ok(bookingService.getAllBookings());
+            return ResponseEntity.status(HttpStatus.CREATED).body(booking);
         }
         catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
